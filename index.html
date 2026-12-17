@@ -1,30 +1,112 @@
-<!DOCTYPE html>
-<html lang="ro">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Navironia</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NAVIRONIA | Coming Soon</title>
+  <meta name="description" content="A whole new world is taking shape. NAVIRONIA is coming soon. Get your crayons ready!">
+  <meta name="theme-color" content="#10034e">
+  <link rel="canonical" href="https://navironia.com/">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon-64x64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      background: white;
-    }
+    html { background: #10034e; color: #fff5dd; }
     body {
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      margin: 0;
+      height: 100vh;
+      height: 100dvh;
+      box-sizing: border-box;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right)
+               env(safe-area-inset-bottom) env(safe-area-inset-left);
+      font: 600 1.25rem/1.5 system-ui, sans-serif;
+      text-align: center;
     }
-    img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
+    main {
+      display: grid;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      place-items: center;
+      height: 100%;
+      container-type: size;
+    }
+    picture, img { display: block; width: 100%; height: 100%; }
+    img { object-fit: contain; }
+    @supports (aspect-ratio: 1) {
+      picture {
+        position: relative;
+        width: min(100%, 177.77778vh);
+        width: min(100%, 177.77778dvh);
+        width: min(100cqw, 177.77778cqh);
+        height: auto;
+        aspect-ratio: 16/9;
+        -webkit-mask-image: var(--sky, none);
+        mask-image: var(--sky, none);
+      }
+      img { position: absolute; inset: 0; }
+      @media (orientation: portrait) {
+        picture {
+          width: min(100%, 56.25vh);
+          width: min(100%, 56.25dvh);
+          width: min(100cqw, 56.25cqh);
+          aspect-ratio: 9/16;
+        }
+      }
+    }
+    /* Extend the indigo sky beyond the poster without cropping the artwork. */
+    @media (orientation: landscape) and (max-aspect-ratio: 16/9) {
+      main {
+        background:
+          linear-gradient(90deg, #1a075f, #10044b 24%, #140752 50%, #22095e 70%, #190855 92%, #290e78) top / 100% 51% no-repeat,
+          linear-gradient(90deg, #150951, #200c62 16%, #150951 23%, #260e69 48%, #1c0c5d 60%, #10286a 74%, #180d59 87%, #140c50) bottom / 100% 51% no-repeat;
+        --sky: linear-gradient(transparent, black 2%, black 98.7%, transparent);
+      }
+    }
+    @media (min-aspect-ratio: 16/9) {
+      main {
+        background:
+          linear-gradient(#1d0964, #100451 12%, #0c0348 35%, #11054f 50%, #0d0447 66%, #1e0a68 72%, #0d0449 83%, #180960 94%, #120d4a) left / 51% 100% no-repeat,
+          linear-gradient(#270f70, #190958 10%, #351277 18%, #210e62 31%, #150a50 50%, #1e095d 75%, #351359 85%, #14074f 95%, #130d50) right / 51% 100% no-repeat;
+        --sky: linear-gradient(90deg, transparent, black 2%, black 99.84%, transparent);
+      }
+    }
+    @media (max-aspect-ratio: 9/16) {
+      main {
+        background:
+          radial-gradient(ellipse at 94% 8%, #330c8a, transparent 17%),
+          radial-gradient(ellipse at 12% 9%, #26077a, transparent 23%),
+          linear-gradient(90deg, #18035b, #0d024a 39%, #110252 86%, #21066b) top / 100% 51% no-repeat,
+          linear-gradient(90deg, #150555, #1b0665 44%, #17065c 86%, #180961) bottom / 100% 51% no-repeat;
+        --sky: linear-gradient(transparent, black 5%, black 94%, transparent);
+      }
+    }
+    @media (orientation: portrait) and (min-aspect-ratio: 9/16) {
+      main {
+        background:
+          linear-gradient(#190460, #110253 10%, #20046e 19%, #110155 27%, #15025b 52%, #21055f 66%, #110252 76%, #130257 87%, #26077c 92%, #150754) left / 51% 100% no-repeat,
+          linear-gradient(#210670, #130353 13%, #2f0a82 21%, #1d0568 32%, #16035b 53%, #230761 66%, #140254 76%, #17035b 86%, #270779 92%, #190b60) right / 51% 100% no-repeat;
+        --sky: linear-gradient(90deg, transparent, black 0.9%, black 99.1%, transparent);
+      }
+    }
+    @media (aspect-ratio: 16/9), (aspect-ratio: 9/16) {
+      main { --sky: none; }
     }
   </style>
 </head>
 <body>
-  <img src="poza.jpg" alt="Navironia">
+  <main>
+    <picture>
+      <source media="(orientation: portrait)" type="image/avif"
+        sizes="(max-aspect-ratio: 9/16) 100vw, 56.25vh"
+        srcset="navironia-mobile-720.avif 720w, navironia-mobile-1080.avif 1080w, navironia-mobile-1440.avif 1440w, navironia-mobile-2160.avif 2160w">
+      <source media="(orientation: portrait)" type="image/webp"
+        sizes="(max-aspect-ratio: 9/16) 100vw, 56.25vh"
+        srcset="navironia-mobile-720.webp 720w, navironia-mobile-1080.webp 1080w, navironia-mobile-1440.webp 1440w, navironia-mobile-2160.webp 2160w">
+      <source type="image/avif" sizes="(max-aspect-ratio: 16/9) 100vw, 177.78vh"
+        srcset="navironia-desktop-1280.avif 1280w, navironia-desktop-1920.avif 1920w, navironia-desktop-2560.avif 2560w, navironia-desktop-3840.avif 3840w">
+      <img src="navironia-desktop-1920.webp" sizes="(max-aspect-ratio: 16/9) 100vw, 177.78vh"
+        srcset="navironia-desktop-1280.webp 1280w, navironia-desktop-1920.webp 1920w, navironia-desktop-2560.webp 2560w, navironia-desktop-3840.webp 3840w"
+        fetchpriority="high"
+        alt="NAVIRONIA. A whole new world is taking shape. Coming soon. Get your crayons ready! A half-sketched orange mascot brings a coloring book to life with a turquoise crayon.">
+    </picture>
+  </main>
 </body>
 </html>
